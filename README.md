@@ -1,6 +1,17 @@
 # p03-cart-pole
 
-Atividade de Reinforcement Learning aplicada ao ambiente CartPole — implementação tabular com TD(0) e Q-Learning.
+Atividade de Reinforcement Learning aplicada ao ambiente CartPole com implementação tabular de **TD(0)** e **Q-Learning**.
+
+O trabalho principal está no notebook [`cartpole.ipynb`](cartpole.ipynb). Nele, o ambiente CartPole foi implementado do zero, sem Gym ou bibliotecas prontas de RL, incluindo dinâmica física, função de recompensa, condições de término, visualização, discretização do espaço de estados e treinamento dos agentes. O notebook também documenta a modelagem do problema, justifica as escolhas de discretização e hiperparâmetros, compara TD(0) e Q-Learning com métricas e gráficos, e inclui um roteiro para o vídeo explicativo da entrega.
+
+Resumo do que foi implementado:
+
+- ambiente CartPole próprio, com estado contínuo `[x, x_dot, theta, theta_dot]` e ações discretas para esquerda/direita;
+- discretização tabular do estado em bins físicos para permitir TD(0) e Q-Learning;
+- TD(0) para predição de `V(s)` sob política aleatória fixa;
+- Q-Learning para controle com política ε-greedy e avaliação gulosa;
+- visualizações do ambiente, curvas de aprendizado, erro TD e comparação de desempenho;
+- documentação em português alinhada aos critérios de avaliação da atividade.
 
 ## Pré-requisitos
 
@@ -45,14 +56,6 @@ uv sync
 O uv cria automaticamente um `.venv` na raiz do projeto e instala tudo que estiver listado em `dependencies`.
 
 ## Comandos do dia a dia
-
-### Executar um script
-
-```bash
-uv run python main.py
-```
-
-O `uv run` ativa o ambiente virtual implicitamente — não é necessário `source .venv/bin/activate`.
 
 ### Adicionar uma dependência
 
@@ -116,7 +119,6 @@ No VS Code / Cursor, selecione o interpretador Python em `.venv/bin/python` para
 ```
 p03_cart_pole/
 ├── cartpole.ipynb      # Notebook principal da entrega
-├── main.py
 ├── pyproject.toml      # Metadados e dependências do projeto
 ├── .python-version     # Versão do Python (3.11)
 └── .venv/              # Ambiente virtual (gerado pelo uv sync)
@@ -127,7 +129,7 @@ p03_cart_pole/
 | Ação | Comando |
 |------|---------|
 | Instalar dependências | `uv sync` |
-| Rodar script | `uv run python <arquivo>.py` |
+| Abrir notebook | `uv run jupyter notebook cartpole.ipynb` |
 | Adicionar pacote | `uv add <pacote>` |
 | Remover pacote | `uv remove <pacote>` |
 | Abrir shell no venv | `uv shell` |
